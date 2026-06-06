@@ -1,0 +1,316 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище DEModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AddressDE">
+          <Key>
+            <PropertyRef Name="ID_AddressDE" />
+          </Key>
+          <Property Name="ID_AddressDE" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PostalCode" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="City" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Street" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="House" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="OrderDE">
+          <Key>
+            <PropertyRef Name="ID_OrderDE" />
+          </Key>
+          <Property Name="ID_OrderDE" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrderNumber" Type="int" Nullable="false" />
+          <Property Name="ID_ProductDE" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+          <Property Name="OrderDate" Type="date" Nullable="false" />
+          <Property Name="DekiveryDate" Type="date" Nullable="false" />
+          <Property Name="ID_AddressDE" Type="int" />
+          <Property Name="ID_UserDE" Type="int" />
+          <Property Name="PecipientCode" Type="int" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ProductDE">
+          <Key>
+            <PropertyRef Name="ID_ProductDE" />
+          </Key>
+          <Property Name="ID_ProductDE" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Article" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Unit" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Supplier" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Manufacturer" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Category" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Discount" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Photo" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="UserDE">
+          <Key>
+            <PropertyRef Name="ID_UserDE" />
+          </Key>
+          <Property Name="ID_UserDE" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Role" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_OrderDE_AddressDE">
+          <End Role="AddressDE" Type="Self.AddressDE" Multiplicity="0..1" />
+          <End Role="OrderDE" Type="Self.OrderDE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AddressDE">
+              <PropertyRef Name="ID_AddressDE" />
+            </Principal>
+            <Dependent Role="OrderDE">
+              <PropertyRef Name="ID_AddressDE" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderDE_ProductDE">
+          <End Role="ProductDE" Type="Self.ProductDE" Multiplicity="1" />
+          <End Role="OrderDE" Type="Self.OrderDE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductDE">
+              <PropertyRef Name="ID_ProductDE" />
+            </Principal>
+            <Dependent Role="OrderDE">
+              <PropertyRef Name="ID_ProductDE" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderDE_UserDE">
+          <End Role="UserDE" Type="Self.UserDE" Multiplicity="0..1" />
+          <End Role="OrderDE" Type="Self.OrderDE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserDE">
+              <PropertyRef Name="ID_UserDE" />
+            </Principal>
+            <Dependent Role="OrderDE">
+              <PropertyRef Name="ID_UserDE" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище DEModelContainer">
+          <EntitySet Name="AddressDE" EntityType="Self.AddressDE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrderDE" EntityType="Self.OrderDE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProductDE" EntityType="Self.ProductDE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserDE" EntityType="Self.UserDE" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_OrderDE_AddressDE" Association="Self.FK_OrderDE_AddressDE">
+            <End Role="AddressDE" EntitySet="AddressDE" />
+            <End Role="OrderDE" EntitySet="OrderDE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderDE_ProductDE" Association="Self.FK_OrderDE_ProductDE">
+            <End Role="ProductDE" EntitySet="ProductDE" />
+            <End Role="OrderDE" EntitySet="OrderDE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderDE_UserDE" Association="Self.FK_OrderDE_UserDE">
+            <End Role="UserDE" EntitySet="UserDE" />
+            <End Role="OrderDE" EntitySet="OrderDE" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DEModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AddressDE">
+          <Key>
+            <PropertyRef Name="ID_AddressDE" />
+          </Key>
+          <Property Name="ID_AddressDE" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PostalCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Street" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="House" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="OrderDE" Relationship="Self.FK_OrderDE_AddressDE" FromRole="AddressDE" ToRole="OrderDE" />
+        </EntityType>
+        <EntityType Name="OrderDE">
+          <Key>
+            <PropertyRef Name="ID_OrderDE" />
+          </Key>
+          <Property Name="ID_OrderDE" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrderNumber" Type="Int32" Nullable="false" />
+          <Property Name="ID_ProductDE" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <Property Name="OrderDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="DekiveryDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="ID_AddressDE" Type="Int32" />
+          <Property Name="ID_UserDE" Type="Int32" />
+          <Property Name="PecipientCode" Type="Int32" Nullable="false" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="AddressDE" Relationship="Self.FK_OrderDE_AddressDE" FromRole="OrderDE" ToRole="AddressDE" />
+          <NavigationProperty Name="ProductDE" Relationship="Self.FK_OrderDE_ProductDE" FromRole="OrderDE" ToRole="ProductDE" />
+          <NavigationProperty Name="UserDE" Relationship="Self.FK_OrderDE_UserDE" FromRole="OrderDE" ToRole="UserDE" />
+        </EntityType>
+        <EntityType Name="ProductDE">
+          <Key>
+            <PropertyRef Name="ID_ProductDE" />
+          </Key>
+          <Property Name="ID_ProductDE" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Article" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Unit" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Supplier" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Manufacturer" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Category" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Discount" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Photo" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="OrderDE" Relationship="Self.FK_OrderDE_ProductDE" FromRole="ProductDE" ToRole="OrderDE" />
+        </EntityType>
+        <EntityType Name="UserDE">
+          <Key>
+            <PropertyRef Name="ID_UserDE" />
+          </Key>
+          <Property Name="ID_UserDE" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Role" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FullName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Login" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="OrderDE" Relationship="Self.FK_OrderDE_UserDE" FromRole="UserDE" ToRole="OrderDE" />
+        </EntityType>
+        <Association Name="FK_OrderDE_AddressDE">
+          <End Role="AddressDE" Type="Self.AddressDE" Multiplicity="0..1" />
+          <End Role="OrderDE" Type="Self.OrderDE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AddressDE">
+              <PropertyRef Name="ID_AddressDE" />
+            </Principal>
+            <Dependent Role="OrderDE">
+              <PropertyRef Name="ID_AddressDE" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderDE_ProductDE">
+          <End Role="ProductDE" Type="Self.ProductDE" Multiplicity="1" />
+          <End Role="OrderDE" Type="Self.OrderDE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductDE">
+              <PropertyRef Name="ID_ProductDE" />
+            </Principal>
+            <Dependent Role="OrderDE">
+              <PropertyRef Name="ID_ProductDE" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderDE_UserDE">
+          <End Role="UserDE" Type="Self.UserDE" Multiplicity="0..1" />
+          <End Role="OrderDE" Type="Self.OrderDE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserDE">
+              <PropertyRef Name="ID_UserDE" />
+            </Principal>
+            <Dependent Role="OrderDE">
+              <PropertyRef Name="ID_UserDE" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="User23Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AddressDE" EntityType="Self.AddressDE" />
+          <EntitySet Name="OrderDE" EntityType="Self.OrderDE" />
+          <EntitySet Name="ProductDE" EntityType="Self.ProductDE" />
+          <EntitySet Name="UserDE" EntityType="Self.UserDE" />
+          <AssociationSet Name="FK_OrderDE_AddressDE" Association="Self.FK_OrderDE_AddressDE">
+            <End Role="AddressDE" EntitySet="AddressDE" />
+            <End Role="OrderDE" EntitySet="OrderDE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderDE_ProductDE" Association="Self.FK_OrderDE_ProductDE">
+            <End Role="ProductDE" EntitySet="ProductDE" />
+            <End Role="OrderDE" EntitySet="OrderDE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderDE_UserDE" Association="Self.FK_OrderDE_UserDE">
+            <End Role="UserDE" EntitySet="UserDE" />
+            <End Role="OrderDE" EntitySet="OrderDE" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище DEModelContainer" CdmEntityContainer="User23Entities">
+          <EntitySetMapping Name="AddressDE">
+            <EntityTypeMapping TypeName="DEModel.AddressDE">
+              <MappingFragment StoreEntitySet="AddressDE">
+                <ScalarProperty Name="ID_AddressDE" ColumnName="ID_AddressDE" />
+                <ScalarProperty Name="PostalCode" ColumnName="PostalCode" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Street" ColumnName="Street" />
+                <ScalarProperty Name="House" ColumnName="House" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderDE">
+            <EntityTypeMapping TypeName="DEModel.OrderDE">
+              <MappingFragment StoreEntitySet="OrderDE">
+                <ScalarProperty Name="ID_OrderDE" ColumnName="ID_OrderDE" />
+                <ScalarProperty Name="OrderNumber" ColumnName="OrderNumber" />
+                <ScalarProperty Name="ID_ProductDE" ColumnName="ID_ProductDE" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
+                <ScalarProperty Name="DekiveryDate" ColumnName="DekiveryDate" />
+                <ScalarProperty Name="ID_AddressDE" ColumnName="ID_AddressDE" />
+                <ScalarProperty Name="ID_UserDE" ColumnName="ID_UserDE" />
+                <ScalarProperty Name="PecipientCode" ColumnName="PecipientCode" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProductDE">
+            <EntityTypeMapping TypeName="DEModel.ProductDE">
+              <MappingFragment StoreEntitySet="ProductDE">
+                <ScalarProperty Name="ID_ProductDE" ColumnName="ID_ProductDE" />
+                <ScalarProperty Name="Article" ColumnName="Article" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Unit" ColumnName="Unit" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Supplier" ColumnName="Supplier" />
+                <ScalarProperty Name="Manufacturer" ColumnName="Manufacturer" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="Discount" ColumnName="Discount" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Photo" ColumnName="Photo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserDE">
+            <EntityTypeMapping TypeName="DEModel.UserDE">
+              <MappingFragment StoreEntitySet="UserDE">
+                <ScalarProperty Name="ID_UserDE" ColumnName="ID_UserDE" />
+                <ScalarProperty Name="Role" ColumnName="Role" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,20 @@
+﻿<Window x:Class="DE.TovarClient"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DE"
+        mc:Ignorable="d"
+        Title="TovarClient" Height="450" Width="800">
+    <Grid>
+
+        <Rectangle HorizontalAlignment="Left" Height="71" Margin="52,45,0,0" Stroke="Black" VerticalAlignment="Top" Width="78" />
+        <Image HorizontalAlignment="Left" Height="71" Margin="52,45,0,0" VerticalAlignment="Top" Width="77" Source="/Resources/Icon.ico"/>
+        <Rectangle HorizontalAlignment="Left" Height="71" Margin="52,45,0,0" Stroke="Black" VerticalAlignment="Top" Width="577"/>
+        <TextBlock HorizontalAlignment="Left" Margin="135,52,0,0" TextWrapping="Wrap" Text="БОТИНКИ" VerticalAlignment="Top"/>
+        <Button Content="Button" HorizontalAlignment="Left" Margin="123,24,0,0" VerticalAlignment="Top" Click="Button_Click"/>
+        
+
+
+    </Grid>
+</Window>
